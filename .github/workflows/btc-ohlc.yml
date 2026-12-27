@@ -1,4 +1,4 @@
-name: BTC 5m OHLC Telegram Alert
+name: OHLC Telegram Alert
 
 on:
 
