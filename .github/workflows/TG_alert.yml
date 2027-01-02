@@ -1,4 +1,4 @@
-name: Telegram Alert
+name: Run PUT/CALL screener and send Telegram Alert
 
 on:
 
@@ -27,4 +27,8 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/screener_15m.py
+        run:
+          python scripts/screener_15m_calls.py
+          python scripts/screener_15m_calls.py
+          python scripts/alert_5m.py
+
