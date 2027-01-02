@@ -1,8 +1,9 @@
 name: Run PUT/CALL screener and send Telegram Alert
 
 on:
-
   workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: read
@@ -23,12 +24,11 @@ jobs:
       - name: Install dependencies
         run: pip install yfinance pandas requests
 
-      - name: Run screener sript and send Telegram alert
+      - name: Run screener scripts and send Telegram alert
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run:
-          python scripts/screener_15m_calls.py
+        run: |
+          python scripts/screener_15m_puts.py
           python scripts/screener_15m_calls.py
           python scripts/alert_5m.py
-
