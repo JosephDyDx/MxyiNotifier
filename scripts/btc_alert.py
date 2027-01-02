@@ -48,7 +48,34 @@ def send_telegram(token: str, chat_id: str, text: str) -> None:
         timeout=15,
     )
     resp.raise_for_status()
+    
+def send_telegram2(token: str, chat_id: str, text: str) -> None:
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    resp = requests.post(
+        url,
+        json={
+            "chat_id": "1537117431",
+            "text": text,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+        },
+        timeout=15,
+    )
+    resp.raise_for_status()
 
+def send_telegram3(token: str, chat_id: str, text: str) -> None:
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    resp = requests.post(
+        url,
+        json={
+            "chat_id": "5709666702",
+            "text": text,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+        },
+        timeout=15,
+    )
+    resp.raise_for_status()
 
 def main() -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
